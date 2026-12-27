@@ -1,0 +1,4 @@
+Tesseract.js 6.0.1 and tesseract.js-core 6.0.0, https://github.com/naptha/tesseract.js
+See LICENSE.md, LICENSE and the accompanying distribution notices.
+English and Simplified Chinese LSTM traineddata (4.0.0_best_int), Tesseract OCR project, Apache 2.0.
+Distributed via @tesseract.js-data/{eng,chi_sim} 1.0.0 from https://github.com/naptha/tessdata (MIT packaging).

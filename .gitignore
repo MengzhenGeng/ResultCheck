@@ -1,0 +1,10 @@
+# Keep this demo separate from research data and local settings.
+.DS_Store
+.env
+.env.*
+GitHub展示说明.md
+*.docx
+*.pdf
+*.xlsx
+*.csv
+*.zip

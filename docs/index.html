@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ResultCheck · 图表与结论核对</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><nav class="wrap">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="9" fill="#086c60"/><path d="M8 21v-6m6 6V8m6 4V8" stroke="white" stroke-width="2.6" stroke-linecap="round"/><path d="m18 20 3 3 6-8" stroke="#ace9c5" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/></svg>ResultCheck</div>
+<span class="space"></span>
+<button id="guide"><i data-icon="help"></i>使用说明</button>
+<button id="sample" class="light">载入示例</button>
+</nav></header>
+<main class="wrap">
+<div class="intro"><div>
+<h1>图表与结论核对</h1>
+<p>本地快速筛选实验结论，核对数值、排名、差值和简单比较。</p>
+</div><span class="local"><i data-icon="lock"></i>仅在本机处理</span></div>
+<p class="hint">本地体验版 · 已载入模拟数据。点击「开始核对」查看结果，或替换两栏内容。</p>
+<div id="inputs"></div>
+<div class="controls"><button id="clear"><i data-icon="reset"></i>清空</button><span class="space"></span>
+<button id="compare" class="primary">开始核对 </button></div>
+<p id="error" role="alert"></p>
+<p id="progress" role="status" hidden></p>
+<section id="results" hidden tabindex="-1">
+<div class="summary"><h2>核对结果</h2><span class="space"></span><button class="light" id="download"><i data-icon="save"></i>导出 Word 报告</button></div>
+<p id="paperStats" class="origin" hidden></p>
+<div id="figureSummary" class="origin" hidden></div>
+<details id="proof"><summary>查看核对数据</summary><div id="grid"></div></details>
+<details id="skipped" hidden><summary></summary><div></div></details>
+<div id="filter"></div><div id="items"></div>
+</section>
+<footer>ResultCheck &nbsp; / &nbsp; 本地体验版 <span class="space"></span>刷新后清除本页材料，原文件保持不变</footer>
+</main>
+<template id="card">
+<section class="card">
+<div class="head"><span class="step"></span><h2></h2><span class="space"></span><button class="remove" hidden>移除</button></div>
+<label class="drop">
+<input type="file" accept=".csv,.tsv,.txt,.md,.markdown,.docx,.xlsx,.pdf,.jpg,.jpeg,.png,.webp,.bmp">
+<i data-icon="upload"></i><span><strong></strong> 或拖到这里<small>CSV、Excel、Word、PDF、Markdown、TXT 或图片</small></span>
+</label>
+<p class="msg" role="status"></p>
+<img hidden alt="上传的原图">
+<select class="parts" aria-label="选择提取内容" hidden></select>
+<div class="minor"><label class="paste"></label><span class="space"></span><small class="lines"></small></div>
+<textarea spellcheck="false"></textarea>
+<div class="options"></div>
+</section></template>
+<dialog id="help"><form method="dialog"><div class="head"><h2>使用说明</h2><span class="space"></span><button>关闭</button></div>
+<h3>选择核对方式</h3>
+<p>本地规则核对适合快速检查数值、名次、差值和简单比较。研究目的、实验设置、训练年份和表注说明通常会折叠在「无需核对」中。点击「仍要核对」可把该句加入结果。解释性陈述单独显示。没有足够依据的实验结论会保留为待确认。</p>
+<h3>实验数据怎么放？</h3>
+<p>首列写模型、组名或时间，后面每列一个指标。支持 CSV、TSV、TXT、Markdown、DOCX、XLSX、带文字层的 PDF 和 PNG、JPG、WebP、BMP。每侧一次一个文件，最多 10 MB。可直接粘贴表格。</p>
+<pre>模型,Recall,F1
+A,0.8381,0.8821
+B,0.9951,0.4774</pre>
+<p>重复观测选择「按首列分组」，无分组的纯数值矩阵选择「按列求均值」。单列数据自动求平均。二分类数据请使用 y_true、y_pred 两列，标签为 0 或 1。</p>
+<h3>哪些话能自动核对？</h3>
+<p>例如「A 的召回率为 83.0%。A 的 F1 最高。A 的 F1 比 B 提升 40 个百分点。」相对变化写 %，绝对差写百分点。可用英文原句。趋势按当前表格行序核对，例如「温度逐步上升」。</p>
+<p>常用分类指标会统一比例与百分数，其他指标使用表头原名和相同单位。多行数据尽量写明对象。只在整段都指同一对象时指定默认行。复杂指代、因果和显著性需人工复核。</p>
+<p>支持 82.30(1.20)***、82.30(±1.20) 和 82.30 ± 1.20。请按表注确认括号或 ± 后是否为标准差。可写「A 的 Recall 和 F1 分别为 90% 和 85%，较对应的次优模型 B 和 C 分别提高 2 和 3 个百分点」。</p>
+<h3>图片和文档识别</h3>
+<p>尽量裁出一张清晰的表或带数值标签的柱图。核实识别的行列、指标和小数点，可直接修改文本框。没有标值的曲线、复杂图例或扫描版 PDF，请提供原始数据或录入关键点。</p>
+<p>结果仅表示已识别的陈述与当前数据是否相符。请核实实验设置、单位和来源。</p>
+</form></dialog>
+<script src="core.js"></script><script src="claims.js"></script><script src="local.js"></script><script src="lib/fflate.js"></script>
+<script src="lib/ocr/tesseract.min.js"></script><script src="import.js"></script><script src="report.js"></script><script src="app.js"></script>
+</body></html>
