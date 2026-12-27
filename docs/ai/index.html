@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; frame-src https://resultcheck-try-mg.bjshidayu2024.chatgpt.site; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ResultCheck · 智能核对体验</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0; background:#f5f8f8; color:#18343c; font:16px/1.65 system-ui,sans-serif}
+main {max-width:34rem; margin:15vh auto; padding:24px}
+h1,a {color:#006d5e}
+iframe {display:block;position:fixed;inset:0;width:100%;height:100%;border:0;background:white}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<h1>ResultCheck</h1>
+<p id="message">请使用完整的智能体验链接，或进入本地版核对实验数据与论文结论。</p>
+<a href="../">打开本地核对版</a>
+</main>
+<script>
+const ticket = /^#([a-zA-Z0-9_-]{24})$/.exec(location.hash)
+if (ticket) {
+  const page = document.createElement('iframe')
+  page.title = 'ResultCheck · DeepSeek 智能核对'
+  page.referrerPolicy = 'no-referrer'
+  page.src = 'https://resultcheck-try-mg.bjshidayu2024.chatgpt.site/#try-' + ticket[1]
+  document.getElementById('message').textContent = '正在打开智能核对体验…'
+  page.addEventListener('load', () => { document.querySelector('main').hidden = true })
+  document.body.appendChild(page)
+}
+</script>
+</body>
+</html>
